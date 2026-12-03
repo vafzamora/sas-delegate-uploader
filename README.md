@@ -13,20 +13,15 @@ key ou connection string é necessária.
 
 ## Arquitetura
 
-```text
-Cliente console/aplicação
-        |
-        | 1. autentica-se na API e solicita autorização
-        v
-Web API
-        |
-        | 2. gera User Delegation SAS curta e específica
-        v
-Cliente console/aplicação
-        |
-        | 3. faz upload diretamente com HTTPS + SAS
-        v
-Azure Blob Storage
+```mermaid
+flowchart TD
+    Client[Cliente console/aplicação]
+    API[Web API]
+    Storage[Azure Blob Storage]
+
+    Client -->|1. autentica-se na API e solicita autorização| API
+    API -->|2. gera User Delegation SAS curta e específica| Client
+    Client -->|3. faz upload diretamente com HTTPS + SAS| Storage
 ```
 
 ## Pré-requisitos
